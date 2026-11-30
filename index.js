@@ -7,26 +7,31 @@ app.use(express.json());
 const notes = [];
 
 app.get('/notes', (req, res) => {
-    res.json(notes);
+  res.json(notes);
 });
 
-
 app.post('/notes', (req, res) => {
-    const { text, title } = req.body;
+  const { text, title } = req.body;
 
-    if (!text) {
-        return res.status(400).json({
-            error: 'text is required'
-        });
-    }
+  if (!text) {
+    return res.status(400).json({
+      error: 'text is required'
+    });
+  }
 
-    const note = {
-        id: notes.length + 1,
-        title: title || 'Untitled',
-        text
-    };
+  const note = {
+    id: notes.length + 1,
+    title: title || 'Untitled',
+    text
+  };
 
-    notes.push(note);
+  notes.push(note);
 
-    res.status(201).json(note);
+  res.status(201).json(note);
+});
+
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+  console.log(`SimpleNotes API running on port ${PORT}`);
 });
