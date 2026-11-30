@@ -23,7 +23,7 @@ spec:
     spec:
       containers:
         - name: api
-          image: YOUR-DOCKERHUB-USERNAME/simple-notes-api:latest
+          image: abdelmounaim777/simple-notes-api:latest
           imagePullPolicy: Always
 
           ports:
