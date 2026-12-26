@@ -1,0 +1,11 @@
+
+apiVersion: v1
+kind: ConfigMap
+
+metadata:
+  name: simple-notes-config
+  namespace: simple-notes
+
+data:
+  PORT: "3000"
+  APP_NAME: "SimpleNotes API"

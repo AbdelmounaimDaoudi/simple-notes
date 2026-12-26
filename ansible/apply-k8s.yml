@@ -1,0 +1,45 @@
+---
+- name: Deploy SimpleNotes to Kubernetes
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  tasks:
+    - name: Ensure the simple-notes namespace exists
+      kubernetes.core.k8s:
+        api_version: v1
+        kind: Namespace
+        name: simple-notes
+        state: present
+
+    - name: Apply the ConfigMap
+      kubernetes.core.k8s:
+        state: present
+        src: ../k8s/configmap.yaml
+        namespace: simple-notes
+
+    - name: Apply the Deployment manifest
+      kubernetes.core.k8s:
+        state: present
+        src: ../k8s/deployment.yaml
+        namespace: simple-notes
+
+
+    - name: Apply the Service manifest
+      kubernetes.core.k8s:
+        state: present
+        src: ../k8s/service.yaml
+        namespace: simple-notes
+
+    - name: Wait for the deployment to be available
+      kubernetes.core.k8s_info:
+        api_version: apps/v1
+        kind: Deployment
+        namespace: simple-notes
+        name: simple-notes-api
+      register: deployment_info
+      until:
+        - deployment_info.resources | length > 0
+        - deployment_info.resources[0].status.availableReplicas | default(0) == 2
+      retries: 10
+      delay: 5

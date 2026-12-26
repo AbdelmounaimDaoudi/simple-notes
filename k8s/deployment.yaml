@@ -4,7 +4,7 @@ kind: Deployment
 
 metadata:
   name: simple-notes-api
-  namespace: default
+  namespace: simple-notes
   labels:
     app: simple-notes
 
@@ -31,4 +31,12 @@ spec:
 
           env:
             - name: PORT
-              value: "3000"
+              valueFrom:
+                configMapKeyRef:
+                  name: simple-notes-config
+                  key: PORT
+            - name: APP_NAME
+              valueFrom:
+                configMapKeyRef:
+                  name: simple-notes-config
+                  key: APP_NAME
